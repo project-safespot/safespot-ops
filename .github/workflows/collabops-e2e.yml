@@ -1,0 +1,13 @@
+name: collabops-e2e
+on:
+  pull_request:
+    paths: ["e2e/**"]
+jobs:
+  e2e-pass:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+  e2e-fail:
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 1
