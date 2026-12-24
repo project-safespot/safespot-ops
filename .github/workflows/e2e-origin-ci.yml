@@ -1,0 +1,23 @@
+name: e2e-origin-ci
+run-name: e2e-origin-ci ${{ inputs.label }}
+on:
+  workflow_dispatch:
+    inputs:
+      label:
+        description: Label shown in the run name
+        required: false
+        default: manual
+      should_fail:
+        description: Set to "true" to end in failure
+        required: false
+        default: "false"
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          SHOULD_FAIL: ${{ inputs.should_fail }}
+        run: |
+          sleep 20
+          test "$SHOULD_FAIL" != "true"
