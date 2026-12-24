@@ -1,0 +1,22 @@
+name: e2e-origin-ok
+triggers:
+  push:
+    branches: ["e2e/origin-ci-*"]
+jobs:
+  origin:
+    steps:
+      - name: Origin CI
+        timeout-minutes: 10
+        origin-ci:
+          workflow: e2e-origin-ci.yml
+          inputs:
+            label: ok
+  report:
+    needs: [origin]
+    steps:
+      - name: Outputs
+        run: |
+          echo "id=${{ needs.origin.outputs.origin_run_id }}"
+          echo "url=${{ needs.origin.outputs.origin_run_url }}"
+          echo "sha=${{ needs.origin.outputs.origin_sha }}"
+          echo "conclusion=${{ needs.origin.outputs.origin_conclusion }}"
