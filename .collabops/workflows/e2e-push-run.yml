@@ -1,0 +1,13 @@
+name: e2e push run check
+triggers:
+  push:
+    branches: ["e2e/push-run-*"]
+  change_request:
+    branches: ["main"]
+jobs:
+  hello:
+    name: hello
+    steps:
+      - name: echo
+        image: asia-northeast3-docker.pkg.dev/collabops-shared/dockerhub/google/cloud-sdk:527.0.0-slim
+        run: echo "origin push run ok (12-23)"
