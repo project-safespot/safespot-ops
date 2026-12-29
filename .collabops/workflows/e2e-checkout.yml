@@ -16,3 +16,4 @@ jobs:
           echo "files $(find . -type f -not -path './.git/*' | wc -l)"
           test -f .collabops/workflows/e2e-checkout.yml && echo "workflow file ok"
           echo "HEAD $(git rev-parse HEAD) want ${COMMIT_SHA:-$COLLABOPS_SHA}"
+# recheck 2
