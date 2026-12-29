@@ -1,0 +1,18 @@
+name: e2e runner checkout
+triggers:
+  push:
+    branches: ["e2e/runner-checkout-*"]
+jobs:
+  checkout:
+    name: checkout
+    steps:
+      - name: Checkout
+        uses: collabops/checkout@v1
+      - name: Verify
+        image: asia-northeast3-docker.pkg.dev/collabops-shared/dockerhub/google/cloud-sdk:527.0.0-slim
+        run: |
+          pwd
+          git config --global --add safe.directory '*'
+          echo "files $(find . -type f -not -path './.git/*' | wc -l)"
+          test -f .collabops/workflows/e2e-checkout.yml && echo "workflow file ok"
+          echo "HEAD $(git rev-parse HEAD) want ${COMMIT_SHA:-$COLLABOPS_SHA}"
